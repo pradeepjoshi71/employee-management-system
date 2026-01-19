@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Employee Management System API",
+    "_postman_id": "b7e1d1a2-1111-2222-3333-444455556666",
+    "description": "Spring Boot 3.3.4 EMS APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@company.com\",\n  \"phone\": \"9876543210\",\n  \"department\": \"IT\",\n  \"designation\": \"Senior Developer\",\n  \"salary\": 85000.00,\n  \"hireDate\": \"2024-01-15\"\n}"
+        },
+        "url": { "raw": "http://localhost:8080/api/v1/employees" }
+      }
+    },
+    {
+      "name": "Get Employee By ID",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8080/api/v1/employees/1" }
+      }
+    },
+    {
+      "name": "Get All Employees",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/employees?page=0&size=10&sort=firstName,asc"
+        }
+      }
+    },
+    {
+      "name": "Search Employees",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/employees/search?search=john&department=IT&designation=Senior Developer"
+        }
+      }
+    },
+    {
+      "name": "Update Employee (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@company.com\",\n  \"phone\": \"9876543210\",\n  \"department\": \"IT\",\n  \"designation\": \"Lead Developer\",\n  \"salary\": 95000.00,\n  \"hireDate\": \"2024-01-15\",\n  \"isActive\": true\n}"
+        },
+        "url": { "raw": "http://localhost:8080/api/v1/employees/1" }
+      }
+    },
+    {
+      "name": "Patch Employee (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"designation\": \"Architect\",\n  \"salary\": 120000.00\n}"
+        },
+        "url": { "raw": "http://localhost:8080/api/v1/employees/1" }
+      }
+    },
+    {
+      "name": "Soft Delete Employee",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "http://localhost:8080/api/v1/employees/1" }
+      }
+    },
+    {
+      "name": "Employee Audit",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8080/api/v1/employees/1/audit" }
+      }
+    },
+    {
+      "name": "Employee Stats",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8080/api/v1/employees/stats" }
+      }
+    },
+    {
+      "name": "Export CSV",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8080/api/v1/employees/export" }
+      }
+    }
+  ]
+}

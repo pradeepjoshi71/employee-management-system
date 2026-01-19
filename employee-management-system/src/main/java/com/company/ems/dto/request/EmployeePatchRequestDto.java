@@ -1,0 +1,38 @@
+package com.company.ems.dto.request;
+
+import jakarta.validation.constraints.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class EmployeePatchRequestDto {
+
+    @Size(min = 2, max = 50)
+    private String firstName;
+
+    @Size(min = 2, max = 50)
+    private String lastName;
+
+    @Email
+    private String email;
+
+    @Pattern(regexp = "^[0-9]{10}$", message = "Phone must be 10 digits")
+    private String phone;
+
+    private String department;
+    private String designation;
+
+    @DecimalMin(value = "0.0", inclusive = true)
+    private BigDecimal salary;
+
+    @PastOrPresent
+    private LocalDate hireDate;
+
+    private Boolean isActive;
+}
